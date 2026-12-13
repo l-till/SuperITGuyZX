@@ -4,15 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://c2tptqnx47jgi" path="res://items/door.tscn" id="2_8obxj"]
 [ext_resource type="PackedScene" uid="uid://c65obeobgclw8" path="res://levels/camera_zone.tscn" id="2_ts01s"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwsfy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ts01s"]
 resource_local_to_scene = true
 size = Vector2(464, 1504)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh4ed"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwsfy"]
 resource_local_to_scene = true
 size = Vector2(20, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bn8u3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh4ed"]
 resource_local_to_scene = true
 size = Vector2(20, 47)
 
@@ -32,17 +32,17 @@ position = Vector2(240, 802)
 
 [node name="CollisionShape2D" parent="CameraZones/CameraZone" index="0" unique_id=678282196]
 position = Vector2(0, -50)
-shape = SubResource("RectangleShape2D_xwsfy")
+shape = SubResource("RectangleShape2D_ts01s")
 
 [node name="Door_W" parent="Doors" parent_id_path=PackedInt32Array(100887244) index="0" unique_id=90744966 instance=ExtResource("2_8obxj")]
 position = Vector2(-10, 1434)
 destination_level_tag = "1a"
-destination_door_tag = "W"
+destination_door_tag = "E"
 spawn_direction = "right"
 
 [node name="CollisionShape2D" parent="Doors/Door_W" index="0" unique_id=123275524]
 position = Vector2(0, 14)
-shape = SubResource("RectangleShape2D_dh4ed")
+shape = SubResource("RectangleShape2D_xwsfy")
 
 [node name="Spawn" parent="Doors/Door_W" index="1" unique_id=418582168]
 position = Vector2(38, 36)
@@ -55,7 +55,7 @@ spawn_direction = "left"
 
 [node name="CollisionShape2D" parent="Doors/Door_E" index="0" unique_id=123275524]
 position = Vector2(0, -13.5)
-shape = SubResource("RectangleShape2D_bn8u3")
+shape = SubResource("RectangleShape2D_dh4ed")
 
 [node name="Spawn" parent="Doors/Door_E" index="1" unique_id=418582168]
 position = Vector2(-33, 8)

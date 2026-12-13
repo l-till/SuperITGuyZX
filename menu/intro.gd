@@ -11,6 +11,6 @@ func _ready():
 
 #
 func _input(event):
-	if can_continue and event.is_pressed() and not event.is_echo():
+	if can_continue and event.is_action_pressed("ui_accept") and not event.is_echo():
 		can_continue = false
 		get_tree().change_scene_to_file("res://levels/1a.tscn")
