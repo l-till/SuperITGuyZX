@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://7ne30avqhq8d"]
+
+[ext_resource type="Script" uid="uid://c6y4mlli5sm6r" path="res://enemies/enemy_buster.gd" id="1_jqw6b"]
+[ext_resource type="Texture2D" uid="uid://c4wod0hxybyf8" path="res://enemies/enemy_assets/EnemyBuster.png" id="2_2u1e2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oevq"]
+atlas = ExtResource("2_2u1e2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y7ma"]
+atlas = ExtResource("2_2u1e2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hyxi"]
+atlas = ExtResource("2_2u1e2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c2eib"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8oevq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2y7ma")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hyxi")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_65f5o"]
+radius = 2.0
+
+[node name="EnemyBuster" type="Area2D" unique_id=544315279]
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_jqw6b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=601934953]
+sprite_frames = SubResource("SpriteFrames_c2eib")
+frame_progress = 0.44509166
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326243903]
+shape = SubResource("CircleShape2D_65f5o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

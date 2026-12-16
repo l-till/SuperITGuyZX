@@ -248,7 +248,6 @@ stream = ExtResource("3_qjkh3")
 [node name="BoostSound" type="AudioStreamPlayer" parent="." unique_id=1538476925]
 
 [node name="Dust" type="CPUParticles2D" parent="." unique_id=570493212]
-position = Vector2(-8, -10)
 rotation = -1.5708
 emitting = false
 amount = 20

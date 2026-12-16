@@ -3,15 +3,16 @@
 [ext_resource type="PackedScene" uid="uid://dp5b86lku6upo" path="res://levels/level_base.tscn" id="1_bb6h8"]
 [ext_resource type="PackedScene" uid="uid://c2tptqnx47jgi" path="res://items/door.tscn" id="2_p2wuu"]
 [ext_resource type="PackedScene" uid="uid://c65obeobgclw8" path="res://levels/camera_zone.tscn" id="2_rctb2"]
+[ext_resource type="PackedScene" uid="uid://dorouogbae2la" path="res://enemies/wroomba.tscn" id="4_7i3fw"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rctb2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg68k"]
 resource_local_to_scene = true
 size = Vector2(992, 1008)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_05ebl"]
 size = Vector2(863, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7i3fw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jupa"]
 resource_local_to_scene = true
 size = Vector2(20, 48)
 
@@ -37,7 +38,7 @@ position = Vector2(508, 521)
 
 [node name="CollisionShape2D" parent="CameraZones/CameraZone" index="0" unique_id=678282196]
 position = Vector2(-12, -17)
-shape = SubResource("RectangleShape2D_rctb2")
+shape = SubResource("RectangleShape2D_cg68k")
 
 [node name="KillZone" parent="." index="11" unique_id=1328392638]
 position = Vector2(510, 1019)
@@ -54,10 +55,50 @@ spawn_direction = "right"
 
 [node name="CollisionShape2D" parent="Doors/Door_E" index="0" unique_id=123275524]
 position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_7i3fw")
+shape = SubResource("RectangleShape2D_6jupa")
 
 [node name="Spawn" parent="Doors/Door_E" index="1" unique_id=418582168]
 position = Vector2(-35, 24)
 
+[node name="WhiteRoomba" parent="." index="14" unique_id=334778365 instance=ExtResource("4_7i3fw")]
+position = Vector2(661, 270)
+
+[node name="LeftLimit" parent="WhiteRoomba" index="3" unique_id=252879664]
+position = Vector2(-60, 0)
+
+[node name="RightLimit" parent="WhiteRoomba" index="4" unique_id=1562345060]
+position = Vector2(70, 0)
+
+[node name="WhiteRoomba2" parent="." index="15" unique_id=115707390 instance=ExtResource("4_7i3fw")]
+position = Vector2(647, 606)
+
+[node name="LeftLimit" parent="WhiteRoomba2" index="3" unique_id=252879664]
+position = Vector2(-54, 0)
+
+[node name="RightLimit" parent="WhiteRoomba2" index="4" unique_id=1562345060]
+position = Vector2(40, 0)
+
+[node name="WhiteRoomba3" parent="." index="16" unique_id=1451537941 instance=ExtResource("4_7i3fw")]
+position = Vector2(369, 669)
+
+[node name="LeftLimit" parent="WhiteRoomba3" index="3" unique_id=252879664]
+position = Vector2(-158, 0)
+
+[node name="RightLimit" parent="WhiteRoomba3" index="4" unique_id=1562345060]
+position = Vector2(152, 0)
+
+[node name="WhiteRoomba4" parent="." index="17" unique_id=1326144571 instance=ExtResource("4_7i3fw")]
+position = Vector2(422, 973)
+
+[node name="LeftLimit" parent="WhiteRoomba4" index="3" unique_id=252879664]
+position = Vector2(-124, 0)
+
+[node name="RightLimit" parent="WhiteRoomba4" index="4" unique_id=1562345060]
+position = Vector2(109, 1)
+
 [editable path="CameraZones/CameraZone"]
 [editable path="Doors/Door_E"]
+[editable path="WhiteRoomba"]
+[editable path="WhiteRoomba2"]
+[editable path="WhiteRoomba3"]
+[editable path="WhiteRoomba4"]

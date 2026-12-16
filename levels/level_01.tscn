@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dp5b86lku6upo" path="res://levels/level_base.tscn" id="1_1jt1u"]
 [ext_resource type="Texture2D" uid="uid://dvqv8ogs0nnpl" path="res://levels/level_assets/SuperITGuyMap1-1.png" id="2_er0or"]
-[ext_resource type="PackedScene" uid="uid://dorouogbae2la" path="res://enemies/enemy.tscn" id="3_81a5f"]
+[ext_resource type="PackedScene" uid="uid://dorouogbae2la" path="res://enemies/wroomba.tscn" id="3_81a5f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ts4ud"]
 size = Vector2(3654, 37)

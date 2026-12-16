@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4wod0hxybyf8"
-path="res://.godot/imported/EnemyBuster.png-f99af17dec7fbdab7279434e6001d787.ctex"
+path="res://.godot/imported/EnemyBuster.png-32e7202e4d5b5117f72a952f8af91bfa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/item_assets/EnemyBuster.png"
-dest_files=["res://.godot/imported/EnemyBuster.png-f99af17dec7fbdab7279434e6001d787.ctex"]
+source_file="res://enemies/enemy_assets/EnemyBuster.png"
+dest_files=["res://.godot/imported/EnemyBuster.png-32e7202e4d5b5117f72a952f8af91bfa.ctex"]
 
 [params]
 

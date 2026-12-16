@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm16fvxjubtic"
-path="res://.godot/imported/roomba.png-c479506ad709921b6f470c8af5cb1db0.ctex"
+path="res://.godot/imported/roomba.png-6e853e75778693582538aa53af9b24f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://enemies/roomba.png"
-dest_files=["res://.godot/imported/roomba.png-c479506ad709921b6f470c8af5cb1db0.ctex"]
+source_file="res://enemies/enemy_assets/roomba.png"
+dest_files=["res://.godot/imported/roomba.png-6e853e75778693582538aa53af9b24f8.ctex"]
 
 [params]
 

@@ -27,9 +27,11 @@ func _physics_process(delta: float) -> void:
 
 # damage / queue free
 func _on_hit(target: Node) -> void:
+	if target == self:
+		return
 	if target.has_method("take_damage"):
-		if charged == true:
+		if charged:
 			target.take_damage(charged_damage)
-		elif charged == false:
+		else:
 			target.take_damage(normal_damage)
 	queue_free()

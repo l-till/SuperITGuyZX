@@ -3,16 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://dp5b86lku6upo" path="res://levels/level_base.tscn" id="1_tyykq"]
 [ext_resource type="PackedScene" uid="uid://c2tptqnx47jgi" path="res://items/door.tscn" id="2_8obxj"]
 [ext_resource type="PackedScene" uid="uid://c65obeobgclw8" path="res://levels/camera_zone.tscn" id="2_ts01s"]
+[ext_resource type="PackedScene" uid="uid://dorouogbae2la" path="res://enemies/wroomba.tscn" id="4_xwsfy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ts01s"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh4ed"]
 resource_local_to_scene = true
 size = Vector2(464, 1504)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xwsfy"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bn8u3"]
 resource_local_to_scene = true
 size = Vector2(20, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dh4ed"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ekoi"]
 resource_local_to_scene = true
 size = Vector2(20, 47)
 
@@ -32,7 +33,7 @@ position = Vector2(240, 802)
 
 [node name="CollisionShape2D" parent="CameraZones/CameraZone" index="0" unique_id=678282196]
 position = Vector2(0, -50)
-shape = SubResource("RectangleShape2D_ts01s")
+shape = SubResource("RectangleShape2D_dh4ed")
 
 [node name="Door_W" parent="Doors" parent_id_path=PackedInt32Array(100887244) index="0" unique_id=90744966 instance=ExtResource("2_8obxj")]
 position = Vector2(-10, 1434)
@@ -42,7 +43,7 @@ spawn_direction = "right"
 
 [node name="CollisionShape2D" parent="Doors/Door_W" index="0" unique_id=123275524]
 position = Vector2(0, 14)
-shape = SubResource("RectangleShape2D_xwsfy")
+shape = SubResource("RectangleShape2D_bn8u3")
 
 [node name="Spawn" parent="Doors/Door_W" index="1" unique_id=418582168]
 position = Vector2(38, 36)
@@ -55,11 +56,41 @@ spawn_direction = "left"
 
 [node name="CollisionShape2D" parent="Doors/Door_E" index="0" unique_id=123275524]
 position = Vector2(0, -13.5)
-shape = SubResource("RectangleShape2D_dh4ed")
+shape = SubResource("RectangleShape2D_0ekoi")
 
 [node name="Spawn" parent="Doors/Door_E" index="1" unique_id=418582168]
 position = Vector2(-33, 8)
 
+[node name="WhiteRoomba" parent="." index="14" unique_id=334778365 instance=ExtResource("4_xwsfy")]
+position = Vector2(107, 1277)
+
+[node name="LeftLimit" parent="WhiteRoomba" index="3" unique_id=252879664]
+position = Vector2(-42, -1)
+
+[node name="RightLimit" parent="WhiteRoomba" index="4" unique_id=1562345060]
+position = Vector2(36, -1)
+
+[node name="WhiteRoomba2" parent="." index="15" unique_id=833349464 instance=ExtResource("4_xwsfy")]
+position = Vector2(254, 956)
+
+[node name="LeftLimit" parent="WhiteRoomba2" index="3" unique_id=252879664]
+position = Vector2(-29, 1)
+
+[node name="RightLimit" parent="WhiteRoomba2" index="4" unique_id=1562345060]
+position = Vector2(32, 1)
+
+[node name="WhiteRoomba3" parent="." index="16" unique_id=809837237 instance=ExtResource("4_xwsfy")]
+position = Vector2(80, 605)
+
+[node name="LeftLimit" parent="WhiteRoomba3" index="3" unique_id=252879664]
+position = Vector2(-14, -1)
+
+[node name="RightLimit" parent="WhiteRoomba3" index="4" unique_id=1562345060]
+position = Vector2(47, -1)
+
 [editable path="CameraZones/CameraZone"]
 [editable path="Doors/Door_W"]
 [editable path="Doors/Door_E"]
+[editable path="WhiteRoomba"]
+[editable path="WhiteRoomba2"]
+[editable path="WhiteRoomba3"]
