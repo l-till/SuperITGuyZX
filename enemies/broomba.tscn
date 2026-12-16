@@ -110,7 +110,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"close",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -160,7 +160,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"open",
-"speed": 5.0
+"speed": 7.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_av6w5"]

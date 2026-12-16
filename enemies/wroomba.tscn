@@ -111,7 +111,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"close",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -161,7 +161,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"open",
-"speed": 5.0
+"speed": 7.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_av6w5"]
@@ -178,9 +178,7 @@ buster_scene = ExtResource("2_i8ogf")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1360340410]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_65f5o")
-animation = &"open"
-frame = 6
-frame_progress = 1.0
+animation = &"close"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2100389131 groups=["enemies"]]
 position = Vector2(0, -4)

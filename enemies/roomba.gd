@@ -14,7 +14,7 @@ var current_state = State.DRIVING
 @export var health := 3
 @export var damage_amount := 1
 @export var buster_scene: PackedScene
-@export var attack_range := 150.0
+@export var attack_range := 250
 @export var attack_cooldown := 2.0
 @onready var muzzle: Marker2D = $Muzzle
 #@onready var contact_area: Area2D = $ContactArea
@@ -106,13 +106,18 @@ func _attack_cooldown():
 
 #
 func _shoot():
-	if buster_scene != null:
-		var dir = Vector2(facing, 0)
+	if not is_instance_valid(player):
+		_find_player()
 
-		var buster = buster_scene.instantiate()
-		get_parent().add_child(buster)
-		buster.global_position = muzzle.global_position
-		buster.direction = dir
+	if is_instance_valid(player) and buster_scene != null:
+		var dir = muzzle.global_position.direction_to(player.global_position)
+
+		# Only shoot if the player is in front
+		if sign(dir.x) == facing:
+			var buster = buster_scene.instantiate()
+			get_parent().add_child(buster)
+			buster.global_position = muzzle.global_position
+			buster.direction = dir
 
 	current_state = State.CLOSING
 	sprite.play("close")

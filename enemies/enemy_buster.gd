@@ -3,7 +3,7 @@ extends Area2D
 
 @export var speed := 90.0
 @export var damage_amount = 1
-var direction := Vector2.RIGHT
+var direction := Vector2.ZERO
 
 
 func _physics_process(delta):
