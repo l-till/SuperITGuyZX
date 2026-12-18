@@ -8,12 +8,12 @@ signal health_changed(value)
 
 # CONSTANTS
 const START_LIVES = 3
-const START_HEALTH = 100
+const START_HEALTH = 25
 
 # LEVEL CONSTANTS
-const title_screen = "res://main/title.tscn"
-const game_over_screen = "res://main/game_over.tscn"
-const win_screen = "res://main/win.tscn"
+const title_screen = "res://menu/title.tscn"
+const game_over_screen = "res://menu/game_over.tscn"
+const win_screen = "res://menu/win.tscn"
 const scene_1a = preload("res://levels/1a.tscn")
 const scene_1b = preload("res://levels/1b.tscn")
 const scene_1c = preload("res://levels/1c.tscn")
@@ -56,15 +56,17 @@ func set_lives(value):
 
 # set health
 func set_health(value):
-	health = value
+	health = clampi(value, 0, START_HEALTH)
 	health_changed.emit(health)
 
 # lose life
 func lose_life():
 	lives -= 1
+	print(lives)
 	health = START_HEALTH
+	health_changed.emit(health)
 	if lives <= 0:
-		get_tree().change_scene_to_file.call_deferred(game_over_screen)
+		GameState.game_over()
 	else:
 		get_tree().reload_current_scene.call_deferred()
 
@@ -127,7 +129,6 @@ func game_over():
 #
 func win():
 	get_tree().change_scene_to_file(win_screen)
-
 
 # restart after game over
 func restart():

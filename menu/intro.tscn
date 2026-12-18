@@ -5,7 +5,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_av6w5"]
 font = ExtResource("2_8k8jw")
-font_size = 10
+font_size = 9
 
 [sub_resource type="LabelSettings" id="LabelSettings_65f5o"]
 font = ExtResource("2_8k8jw")
@@ -44,8 +44,7 @@ offset_right = 0.15997314
 offset_bottom = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
-text = "Viruses have infected the servers!
- You need to collect as many floppy disk backups as you can to restore the server."
+text = "Viruses have infected the servers in the 3D print lab! Get down there and delete the virus!"
 label_settings = SubResource("LabelSettings_av6w5")
 horizontal_alignment = 1
 vertical_alignment = 1

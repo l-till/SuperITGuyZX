@@ -5,7 +5,6 @@ extends Node2D
 signal score_changed
 
 #
-var score = 0: set = set_score
 var block_scene = load("res://levels/blocks.tscn")
 var floppy_scene = load("res://items/floppy.tscn")
 var item_scenes = {
@@ -21,10 +20,10 @@ func _ready():
 #	player.reset($SpawnPoint.position)
 	if GameState.spawn_door_tag != null:
 		_on_level_spawn(GameState.spawn_door_tag)
-	GameState.lives_changed.connect($CanvasLayer/HUD.update_lives)
+	#GameState.lives_changed.connect($CanvasLayer/HUD.update_lives)
 	#var rt = $Player/RemoteTransform2D
 	#rt.remote_path = $GameCamera.get_path()
-	score_changed.connect($CanvasLayer/HUD.update_score)
+#	score_changed.connect($CanvasLayer/HUD.update_score)
 #	$CanvasLayer/HUD.update_lives($Player.lives) 
 #	$CanvasLayer/HUD.update_score(score)
 	spawn_items()
@@ -71,16 +70,12 @@ func spawn_items():
 #			add_child(rlaser)
 #			rlaser.position = $Danger.map_to_local(cell)
 
-#
-func set_score(value):
-	score = value
-	score_changed.emit(score)
 
 # item pickups
 func _on_item_picked_up(type):
 	match type:
 		"floppy":
-			score += 1
+			pass
 		"cookie":
 			pass
 		"life":

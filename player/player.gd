@@ -3,7 +3,7 @@ extends CharacterBody2D
 class_name Player
 
 # signals
-signal life_changed
+#signal life_changed
 signal died
 
 # constants
@@ -100,7 +100,7 @@ func change_state(new_state):
 		PlayerState.HURT:
 			$AnimatedSprite2D.play("hurt")
 		PlayerState.DEAD:
-			died.emit()
+			GameState.lose_life()
 			hide()
 
 #
@@ -336,6 +336,7 @@ func hurt(hurt_amount: int):
 
 # player dies
 func die():
+	print("dead")
 	if player_state == PlayerState.DEAD:
 		return
 	is_charging_buster = false
