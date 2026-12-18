@@ -1,8 +1,8 @@
 # enemy_buster.gd
 extends Area2D
 
-@export var speed := 90.0
-@export var damage_amount = 1
+@export var speed := 200
+@export var damage_amount = 3
 var direction := Vector2.ZERO
 
 

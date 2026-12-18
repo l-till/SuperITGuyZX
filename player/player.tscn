@@ -79,7 +79,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 3.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -225,6 +225,7 @@ metadata/_edit_group_ = true
 position = Vector2(0, 5)
 sprite_frames = SubResource("SpriteFrames_ehbkx")
 animation = &"run"
+frame_progress = 0.8168442
 offset = Vector2(0, -21)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=286778008 groups=["player"]]

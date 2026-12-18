@@ -313,6 +313,7 @@ func hurt(hurt_amount: int):
 		return
 	invincible = true
 	GameState.health -= hurt_amount
+	print(GameState.health)
 	if GameState.health <= 0:
 		die()
 		return

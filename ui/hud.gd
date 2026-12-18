@@ -1,10 +1,10 @@
 # hud.gd
-extends MarginContainer
+extends Control
 
 
 #
 @onready var life_label = $HBoxContainer/LifeCounter/LifeLabel
-@onready var health_bar: TextureProgressBar = $HBoxContainer/HealthBar
+@onready var health_bar: TextureProgressBar = $BatteryMarginContainer/NinePatchRect/HealthBar
 
 
 #

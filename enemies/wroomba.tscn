@@ -173,6 +173,7 @@ collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_6bihc")
 speed = 100
+damage_amount = 3
 buster_scene = ExtResource("2_i8ogf")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1360340410]
