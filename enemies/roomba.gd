@@ -1,4 +1,3 @@
-
 # roomba.gd
 extends CharacterBody2D
 

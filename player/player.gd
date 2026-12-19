@@ -4,7 +4,7 @@ class_name Player
 
 # signals
 #signal life_changed
-signal died
+#signal died
 
 # constants
 

@@ -2,9 +2,6 @@
 extends Node2D
 
 #
-signal score_changed
-
-#
 var block_scene = load("res://levels/blocks.tscn")
 var floppy_scene = load("res://items/floppy.tscn")
 var item_scenes = {
