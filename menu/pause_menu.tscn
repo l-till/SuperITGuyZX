@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cvwxrtnn2uam1"]
+
+[ext_resource type="Script" uid="uid://dhfbtor5rjmhq" path="res://menu/pause_menu.gd" id="1_inj1j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k73gh"]
+bg_color = Color(0.29803923, 0.019607844, 0.03529412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.933333, 0.721569, 0.329412, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inj1j"]
+bg_color = Color(0.831373, 0.603922, 0.239216, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.870588, 0.580392, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy7sn"]
+bg_color = Color(0.65098, 0.294118, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.870588, 0.580392, 1)
+
+[node name="PauseMenu" type="Control" unique_id=562155375]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_inj1j")
+
+[node name="Tint" type="ColorRect" parent="." unique_id=789538975]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0392157, 0.0862745, 0.0941176, 0.64)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=644061750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=2110980825]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ResumeButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1584742953]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.960784, 0.839216, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_k73gh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inj1j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vy7sn")
+text = "Resume"
+
+[node name="SaveButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=939688616]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.960784, 0.839216, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_k73gh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inj1j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vy7sn")
+text = "Save"
+
+[node name="QuitButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1562103253]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.960784, 0.839216, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_k73gh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_inj1j")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vy7sn")
+text = "Quit"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgbfq5yhqx8i5"
-path="res://.godot/imported/coin-frame-10.png-605598595b26bb5da79602d6a4b2328e.ctex"
+uid="uid://31iotl750fah"
+path="res://.godot/imported/FloppyBlue.png-c1594ff60698aa831239fa4b64c00d0e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/item_assets/coin/coin-frame-10.png"
-dest_files=["res://.godot/imported/coin-frame-10.png-605598595b26bb5da79602d6a4b2328e.ctex"]
+source_file="res://items/item_assets/FloppyBlue.png"
+dest_files=["res://.godot/imported/FloppyBlue.png-c1594ff60698aa831239fa4b64c00d0e.ctex"]
 
 [params]
 

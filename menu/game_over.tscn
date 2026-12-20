@@ -91,7 +91,12 @@ label_settings = SubResource("LabelSettings_g1dw6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlayButton" type="Button" parent="CenterContainer/Menu" unique_id=1218825228]
+[node name="Label" type="Label" parent="CenterContainer/Menu" unique_id=1530620455]
+layout_mode = 2
+text = "Save Game?"
+horizontal_alignment = 1
+
+[node name="YesButton" type="Button" parent="CenterContainer/Menu" unique_id=1218825228]
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -100,9 +105,9 @@ theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Try Again?"
+text = "Yes"
 
-[node name="ExitButton" type="Button" parent="CenterContainer/Menu" unique_id=1574458322]
+[node name="NoButton" type="Button" parent="CenterContainer/Menu" unique_id=1574458322]
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -112,7 +117,7 @@ theme_override_font_sizes/font_size = 14
 theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Exit"
+text = "No"
 
-[connection signal="pressed" from="CenterContainer/Menu/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CenterContainer/Menu/ExitButton" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/YesButton" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="CenterContainer/Menu/NoButton" to="." method="_on_no_pressed"]

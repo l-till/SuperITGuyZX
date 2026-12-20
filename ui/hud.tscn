@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkrq7x8tf06ss" path="res://ui/hud.gd" id="1_546lt"]
 [ext_resource type="Texture2D" uid="uid://ddmaq76kpq8k8" path="res://items/item_assets/Life.png" id="2_276te"]
 [ext_resource type="Texture2D" uid="uid://c2l37oyijvmgv" path="res://ui/BatteryBar.png" id="3_1v5rv"]
+[ext_resource type="Texture2D" uid="uid://gtfb62u4ekwf" path="res://items/item_assets/FloppyIcon.png" id="4_7ihmi"]
 
 [sub_resource type="Gradient" id="Gradient_pnt0q"]
 offsets = PackedFloat32Array(0)
@@ -114,15 +115,18 @@ texture_under = SubResource("GradientTexture2D_0k3yy")
 texture_progress = SubResource("GradientTexture2D_546lt")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1008322508]
-layout_mode = 0
-offset_left = 50.0
-offset_top = 20.0
-offset_right = 590.0
-offset_bottom = 52.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.75
+offset_right = 49.75
+offset_bottom = 50.0
+grow_horizontal = 2
 
 [node name="LifeCounter" type="HBoxContainer" parent="HBoxContainer" unique_id=1140177615]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 2
 
 [node name="Icon" type="TextureRect" parent="HBoxContainer/LifeCounter" unique_id=211165245]
 layout_mode = 2
@@ -132,3 +136,16 @@ stretch_mode = 5
 [node name="LifeLabel" type="Label" parent="HBoxContainer/LifeCounter" unique_id=328316990]
 layout_mode = 2
 text = "3"
+
+[node name="ChipCounter" type="HBoxContainer" parent="HBoxContainer" unique_id=1067847956]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="Icon" type="TextureRect" parent="HBoxContainer/ChipCounter" unique_id=671026573]
+layout_mode = 2
+texture = ExtResource("4_7ihmi")
+stretch_mode = 5
+
+[node name="ChipLabel" type="Label" parent="HBoxContainer/ChipCounter" unique_id=2035420953]
+layout_mode = 2
+text = "0"

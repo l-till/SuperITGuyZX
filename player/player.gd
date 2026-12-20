@@ -98,7 +98,8 @@ func change_state(new_state):
 		PlayerState.DASH:
 			pass
 		PlayerState.HURT:
-			$AnimatedSprite2D.play("hurt")
+			pass
+#			$AnimatedSprite2D.play("hurt")
 		PlayerState.DEAD:
 			GameState.lose_life()
 			hide()

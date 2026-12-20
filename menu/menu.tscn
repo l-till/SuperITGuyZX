@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://b2gu5qsi4stj0" path="res://menu/menu_assets/Retro Pixel-Art IT Server Room.png" id="2_fcydj"]
 [ext_resource type="AudioStream" uid="uid://b8udxvurnlmw3" path="res://assets/audio/852701__logicmoon__neon-bleed.wav" id="4_0bcp5"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_pbjm4"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_svuvw"]
 bg_color = Color(0.29803923, 0.019607844, 0.03529412, 1)
 border_width_left = 2
@@ -80,18 +78,6 @@ grow_vertical = 2
 [node name="Menu" type="VBoxContainer" parent="CenterContainer" unique_id=1033095092]
 layout_mode = 2
 theme_override_constants/separation = 9
-
-[node name="GameTitle" type="Label" parent="CenterContainer/Menu" unique_id=150417021]
-visible = false
-custom_minimum_size = Vector2(230, 46)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.862745, 0.580392, 1)
-theme_override_font_sizes/font_size = 23
-text = "Escape from
- Wizard Mountain"
-label_settings = SubResource("LabelSettings_pbjm4")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="PlayButton" type="Button" parent="CenterContainer/Menu" unique_id=2128080415]
 custom_minimum_size = Vector2(150, 30)

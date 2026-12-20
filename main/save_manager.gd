@@ -1,42 +1,35 @@
 # save_manager.gd
 extends Node
 
-const SLOT_COUNT := 3
 
-var current_slot := 1
-var data := {}  # whatever you want persisted goes in here
+#
+func save_game():
+	var file = FileAccess.open("user://savegame.data", FileAccess.WRITE)
+	
+	var saved_data = {}
+	saved_data["lives"] = GameState.lives
+	saved_data["chips"] = GameState.chips
+	
+	
+	file.store_var(saved_data)
+	file.close()
 
-func _path(slot: int) -> String:
-	return "user://save_%d.json" % slot
 
-func has_save(slot: int) -> bool:
-	return FileAccess.file_exists(_path(slot))
-
-func save_game(slot: int) -> void:
-	data["timestamp"] = Time.get_datetime_string_from_system(false, true)
-	var f := FileAccess.open(_path(slot), FileAccess.WRITE)
-	f.store_string(JSON.stringify(data))
-	current_slot = slot
-
-func load_game(slot: int) -> bool:
-	if not has_save(slot):
+#
+func load_game():
+	if not FileAccess.file_exists("user://savegame.data"):
 		return false
-	var f := FileAccess.open(_path(slot), FileAccess.READ)
-	var parsed = JSON.parse_string(f.get_as_text())
-	if parsed is Dictionary:
-		data = parsed
-		current_slot = slot
-		return true
-	return false
-
-func delete_save(slot: int) -> void:
-	if has_save(slot):
-		DirAccess.remove_absolute(_path(slot))
-
-func slot_label(slot: int) -> String:
-	if not has_save(slot):
-		return "Slot %d - Empty" % slot
-	var f := FileAccess.open(_path(slot), FileAccess.READ)
-	var parsed = JSON.parse_string(f.get_as_text())
-	var stamp: String = parsed.get("timestamp", "") if parsed is Dictionary else ""
-	return "Slot %d - %s" % [slot, stamp]
+	
+	var file = FileAccess.open("user://savegame.data", FileAccess.READ)
+	if file == null:
+		return false
+	
+	var saved_data = file.get_var()
+	GameState.lives = saved_data["lives"]
+	GameState.chips = saved_data["chips"]
+	
+	file.close()
+	
+	
+	
+	

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://iyphsjg6eor6" path="res://npc/old_tech_guy.gd" id="1_yg7o7"]
 [ext_resource type="Texture2D" uid="uid://com4fkx450k11" path="res://npc/npc_assets/OldTechGuy.png" id="2_yg7o7"]
+[ext_resource type="PackedScene" uid="uid://cx4qsdl7k4i5e" path="res://npc/dialogue.tscn" id="3_qkk48"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qkk48"]
 atlas = ExtResource("2_yg7o7")
@@ -57,6 +58,9 @@ animations = [{
 radius = 6.0
 height = 32.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_uoxnd"]
+radius = 52.153618
+
 [node name="OldTechGuy" type="Node2D" unique_id=1393153557]
 script = ExtResource("1_yg7o7")
 
@@ -67,3 +71,15 @@ frame_progress = 0.7684789
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1113148257]
 shape = SubResource("CapsuleShape2D_xohwh")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=373238415]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=551135233]
+shape = SubResource("CircleShape2D_uoxnd")
+
+[node name="Dialogue" parent="." unique_id=74480265 instance=ExtResource("3_qkk48")]
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

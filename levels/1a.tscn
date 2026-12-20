@@ -4,19 +4,20 @@
 [ext_resource type="PackedScene" uid="uid://c2tptqnx47jgi" path="res://items/door.tscn" id="2_p2wuu"]
 [ext_resource type="PackedScene" uid="uid://c65obeobgclw8" path="res://levels/camera_zone.tscn" id="2_rctb2"]
 [ext_resource type="PackedScene" uid="uid://dorouogbae2la" path="res://enemies/wroomba.tscn" id="4_7i3fw"]
+[ext_resource type="PackedScene" uid="uid://c0ecrh2selskq" path="res://items/floppy_green.tscn" id="5_cg68k"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7i3fw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg68k"]
 resource_local_to_scene = true
 size = Vector2(992, 1008)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_05ebl"]
 size = Vector2(863, 20)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cg68k"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jupa"]
 resource_local_to_scene = true
 size = Vector2(20, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jupa"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bcne5"]
 resource_local_to_scene = true
 size = Vector2(20, 54)
 
@@ -31,10 +32,10 @@ tile_map_data = PackedByteArray("AAAAABcABQAIAAEAAAAAABgABQAIAAEAAAAAABkABQAIAAE
 [node name="Layer2" parent="." index="3" unique_id=1512482852]
 tile_map_data = PackedByteArray("AAANABQABQAGAAMAAAAOABQABQAHAAMAAAAOABMABQAGAAMAAAAPABMABQAHAAMAAAAPABIABQAGAAMAAAAQABIABQAIAAIAAAARABIABQAIAAIAAAASABIABQAIAAIAAAATABIABQAIAAIAAAAVABMABQAJAAEAAAAWABMABQAKAAEAAAAWABQABQAJAAEAAAAXABQABQAKAAEAAAAVABIABQAKAAEAAAAUABIABQAIAAIAAAAPABQABQAIAAMAAAAQABQABQAIAAMAAAARABQABQAIAAMAAAASABQABQAIAAMAAAATABQABQAIAAMAAAAUABQABQAIAAMAAAAVABQABQAIAAMAAAAUABMABQAIAAMAAAATABMABQAIAAMAAAASABMABQAIAAMAAAARABMABQAIAAMAAAAQABMABQAIAAMAAAAjABQABQAHAAEAAAAjABMABQAHAAAAAAAkABMABQAIAAIAAAAmABEABQAIAAIAAAAlABEABQAHAAAAAAAlABIABQAHAAEAAAAnABEABQAIAAIAAAAoABEABQAIAAIAAAApABEABQAIAAIAAAAqABEABQAIAAIAAAArABEABQAIAAIAAAAsABEABQAIAAIAAAAtABEABQAJAAIAAAAtABIABQAJAAMAAAAtABMABQAJAAMAAAAtABQABQAJAAMAAAAlABMABQAHAAMAAAAkABQABQAIAAMAAAAlABQABQAIAAMAAAAmABQABQAIAAMAAAAnABQABQAIAAMAAAAoABQABQAIAAMAAAApABQABQAIAAMAAAAqABQABQAIAAMAAAArABQABQAIAAMAAAAsABQABQAIAAMAAAAsABMABQAIAAMAAAAsABIABQAIAAMAAAArABIABQAIAAMAAAAqABIABQAIAAMAAAArABMABQAIAAMAAAAqABMABQAIAAMAAAApABMABQAIAAMAAAApABIABQAIAAMAAAAoABIABQAIAAMAAAAnABIABQAIAAMAAAAnABMABQAIAAMAAAAoABMABQAIAAMAAAAmABMABQAIAAMAAAAmABIABQAIAAMAAAAvACkABQAKAAEAAAAuACkABQAIAAIAAAAtACkABQAIAAIAAAAsACkABQAIAAIAAAArACUABQAHAAIAAAArACYABQAKAAMAAAArACcABQAJAAMAAAArACgABQAJAAMAAAArACkABQAJAAEAAAAqACYABQAIAAAAAAApACYABQAIAAAAAAAoACYABQAIAAAAAAAnACYABQAIAAAAAAAmACYABQAIAAAAAAAlACYABQAIAAAAAAAkACUABQAJAAAAAAAkACYABQAGAAEAAAAkACcABQAHAAEAAAAkACgABQAHAAEAAAAkACkABQAHAAEAAAAlACcABQAIAAMAAAAmACcABQAIAAMAAAAnACcABQAIAAMAAAAoACcABQAIAAMAAAApACcABQAIAAMAAAAqACcABQAIAAMAAAAqACgABQAIAAMAAAAqACkABQAIAAMAAAApACkABQAIAAMAAAAoACkABQAIAAMAAAAnACkABQAIAAMAAAAmACkABQAIAAMAAAAlACkABQAIAAMAAAAlACgABQAIAAMAAAAmACgABQAIAAMAAAAnACgABQAIAAMAAAAoACgABQAIAAMAAAApACgABQAIAAMAAAA=")
 
-[node name="Player" parent="." index="6" unique_id=1100637755]
+[node name="Player" parent="." index="5" unique_id=1100637755]
 position = Vector2(116, 336)
 
-[node name="CameraZones" parent="." index="10" unique_id=763481569]
+[node name="CameraZones" parent="." index="9" unique_id=763481569]
 visible = false
 position = Vector2(508, 521)
 
@@ -42,9 +43,9 @@ position = Vector2(508, 521)
 
 [node name="CollisionShape2D" parent="CameraZones/CameraZone" index="0" unique_id=678282196]
 position = Vector2(-12, -17)
-shape = SubResource("RectangleShape2D_7i3fw")
+shape = SubResource("RectangleShape2D_cg68k")
 
-[node name="KillZone" parent="." index="11" unique_id=1328392638]
+[node name="KillZone" parent="." index="10" unique_id=1328392638]
 position = Vector2(510, 1019)
 
 [node name="CollisionShape2D" parent="KillZone" index="0" unique_id=1664683929]
@@ -59,7 +60,7 @@ spawn_direction = "right"
 
 [node name="CollisionShape2D" parent="Doors/Door_E" index="0" unique_id=123275524]
 position = Vector2(0, 1)
-shape = SubResource("RectangleShape2D_cg68k")
+shape = SubResource("RectangleShape2D_6jupa")
 
 [node name="Spawn" parent="Doors/Door_E" index="1" unique_id=418582168]
 position = Vector2(-35, 24)
@@ -71,13 +72,14 @@ destination_door_tag = "E"
 spawn_direction = "right"
 
 [node name="CollisionShape2D" parent="Doors/Door_W" index="0" unique_id=123275524]
-shape = SubResource("RectangleShape2D_6jupa")
+shape = SubResource("RectangleShape2D_bcne5")
 
 [node name="Spawn" parent="Doors/Door_W" index="1" unique_id=418582168]
 position = Vector2(48, 24)
 
 [node name="WhiteRoomba" parent="." index="14" unique_id=334778365 instance=ExtResource("4_7i3fw")]
 position = Vector2(661, 270)
+drop_item = ExtResource("5_cg68k")
 
 [node name="LeftLimit" parent="WhiteRoomba" index="3" unique_id=252879664]
 position = Vector2(-60, 0)
@@ -87,6 +89,7 @@ position = Vector2(70, 0)
 
 [node name="WhiteRoomba2" parent="." index="15" unique_id=115707390 instance=ExtResource("4_7i3fw")]
 position = Vector2(647, 606)
+drop_item = ExtResource("5_cg68k")
 
 [node name="LeftLimit" parent="WhiteRoomba2" index="3" unique_id=252879664]
 position = Vector2(-54, 0)
@@ -96,6 +99,7 @@ position = Vector2(40, 0)
 
 [node name="WhiteRoomba3" parent="." index="16" unique_id=1451537941 instance=ExtResource("4_7i3fw")]
 position = Vector2(369, 669)
+drop_item = ExtResource("5_cg68k")
 
 [node name="LeftLimit" parent="WhiteRoomba3" index="3" unique_id=252879664]
 position = Vector2(-158, 0)
@@ -105,6 +109,7 @@ position = Vector2(152, 0)
 
 [node name="WhiteRoomba4" parent="." index="17" unique_id=1326144571 instance=ExtResource("4_7i3fw")]
 position = Vector2(422, 973)
+drop_item = ExtResource("5_cg68k")
 
 [node name="LeftLimit" parent="WhiteRoomba4" index="3" unique_id=252879664]
 position = Vector2(-124, 0)

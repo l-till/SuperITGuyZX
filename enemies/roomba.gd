@@ -15,6 +15,7 @@ var current_state = State.DRIVING
 @export var buster_scene: PackedScene
 @export var attack_range := 250
 @export var attack_cooldown := 2.0
+@export var drop_item: PackedScene
 @onready var muzzle: Marker2D = $Muzzle
 #@onready var contact_area: Area2D = $ContactArea
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -34,6 +35,21 @@ func _ready():
 	patrol_right_x = right_limit.global_position.x
 	sprite.play("drive")
 	_update_facing()
+
+
+#
+func _get_drop() -> PackedScene:
+	return drop_item
+
+
+#
+func _spawn_drop() -> void:
+	var scene := _get_drop()
+	if scene == null:
+		return
+	var drop := scene.instantiate()
+	drop.global_position = global_position
+	get_tree().current_scene.add_child.call_deferred(drop)
 
 
 #
@@ -72,7 +88,8 @@ func _check_patrol_limits():
 	if is_on_wall():
 		facing *= -1
 		_update_facing()
-
+	elif patrol_left_x == patrol_right_x:
+		pass
 	elif facing < 0 and global_position.x <= patrol_left_x:
 		facing = 1
 		_update_facing()
@@ -155,4 +172,5 @@ func take_damage(amount: int = 1):
 		$CollisionShape2D.set_deferred("disabled", true)
 #		contact_area.set_deferred("monitoring", false)
 		set_physics_process(false)
+		_spawn_drop()
 		queue_free()

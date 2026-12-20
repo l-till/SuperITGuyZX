@@ -85,12 +85,13 @@ theme_override_constants/separation = 9
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/Menu" unique_id=1955669849]
 layout_mode = 2
 
-[node name="Message" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=200034239]
+[node name="Keyboard" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=200034239]
 layout_mode = 2
 text = "KEYBOARD:
 Arrow Keys or WASD to Move
 Space to Jump
-X or J to Attack"
+X or J to Attack
+ESC to Pause"
 label_settings = SubResource("LabelSettings_65f5o")
 horizontal_alignment = 1
 
@@ -100,12 +101,13 @@ text = "         "
 label_settings = SubResource("LabelSettings_65f5o")
 horizontal_alignment = 1
 
-[node name="Message2" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=193097972]
+[node name="Controller" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=193097972]
 layout_mode = 2
 text = "CONTROLLER:
 Left Stick or D-Pad to Move
 X /A to Jump
-[]/X to Attack"
+[]/X to Attack
+Start to Pause"
 label_settings = SubResource("LabelSettings_xohwh")
 horizontal_alignment = 1
 

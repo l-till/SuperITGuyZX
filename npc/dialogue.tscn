@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cx4qsdl7k4i5e"]
+
+[ext_resource type="Texture2D" uid="uid://cbey27tyhbfky" path="res://npc/npc_assets/DialogueBox.png" id="1_5uptx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uoxnd"]
+font_size = 6
+
+[node name="Dialogue" type="Control" unique_id=74480265]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=122332526]
+layout_mode = 0
+offset_left = -41.0
+offset_top = -71.0
+offset_right = 41.0
+offset_bottom = -19.0
+texture = ExtResource("1_5uptx")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="RichTextLabel" type="Label" parent="NinePatchRect" unique_id=1572368163]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.025
+anchor_top = 0.039
+anchor_right = 0.97400004
+anchor_bottom = 0.95900005
+offset_left = 1.95
+offset_top = 0.9719999
+offset_right = -1.8680038
+offset_bottom = -0.86800385
+text = "I'm too old for this! I should have retired years ago... Get out there and deal with this!"
+label_settings = SubResource("LabelSettings_uoxnd")
+horizontal_alignment = 1
+autowrap_mode = 3

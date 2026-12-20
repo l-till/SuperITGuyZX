@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m0ngxev3ar08"
-path="res://.godot/imported/coin-frame-8.png-d6b7c6d53d79c4881a11209ca6266aea.ctex"
+uid="uid://cbey27tyhbfky"
+path="res://.godot/imported/DialogueBox.png-25ec3dd0d1b14d769712ff1d67a5da5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://items/item_assets/coin/coin-frame-8.png"
-dest_files=["res://.godot/imported/coin-frame-8.png-d6b7c6d53d79c4881a11209ca6266aea.ctex"]
+source_file="res://npc/npc_assets/DialogueBox.png"
+dest_files=["res://.godot/imported/DialogueBox.png-25ec3dd0d1b14d769712ff1d67a5da5b.ctex"]
 
 [params]
 

@@ -5,10 +5,12 @@ extends Node
 signal on_trigger_player_spawn
 signal lives_changed(value)
 signal health_changed(value)
+signal chips_changed(value)
 
 # CONSTANTS
 const START_LIVES = 3
 const START_HEALTH = 25
+const START_CHIPS = 0
 
 # LEVEL CONSTANTS
 const title_screen = "res://menu/title.tscn"
@@ -40,6 +42,7 @@ const scene_1d = preload("res://levels/1d.tscn")
 var spawn_door_tag
 var lives := START_LIVES: set = set_lives
 var health = START_HEALTH: set = set_health
+var chips = START_CHIPS: set = set_chips
 var music_player: AudioStreamPlayer
 #var num_levels = 1
 #var current_level = 0
@@ -50,15 +53,24 @@ var music_player: AudioStreamPlayer
 #var game_over_screen = "res://menu/game_over.tscn"
 #var win_screen = "res://menu/win.tscn"
 
+
 # set lives
 func set_lives(value):
 	lives = max(value, 0)
 	lives_changed.emit(lives)
 
+
 # set health
 func set_health(value):
 	health = clampi(value, 0, START_HEALTH)
 	health_changed.emit(health)
+
+
+#
+func set_chips(value):
+	chips = value
+	chips_changed.emit(chips)
+
 
 # lose life
 func lose_life():

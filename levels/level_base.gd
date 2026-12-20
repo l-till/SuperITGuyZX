@@ -2,28 +2,24 @@
 extends Node2D
 
 #
-var block_scene = load("res://levels/blocks.tscn")
-var floppy_scene = load("res://items/floppy.tscn")
-var item_scenes = {
-	"floppy": load("res://items/block_floppy.tscn"),
-	"cookie": load("res://items/cookie.tscn"),
-	"life": load("res://items/life.tscn")
-	}
+#var block_scene = load("res://levels/blocks.tscn")
+#var floppy_scene = load("res://items/floppy.tscn")
+#var item_scenes = {
+#	"cookie": load("res://items/cookie.tscn"),
+#	"life": load("res://items/life.tscn")
+#	}
 
 #
 func _ready():
-	$Items.hide()
+#	$Items.hide()
 	#var player = $Player
 #	player.reset($SpawnPoint.position)
 	if GameState.spawn_door_tag != null:
 		_on_level_spawn(GameState.spawn_door_tag)
-	#GameState.lives_changed.connect($CanvasLayer/HUD.update_lives)
 	#var rt = $Player/RemoteTransform2D
 	#rt.remote_path = $GameCamera.get_path()
-#	score_changed.connect($CanvasLayer/HUD.update_score)
-#	$CanvasLayer/HUD.update_lives($Player.lives) 
-#	$CanvasLayer/HUD.update_score(score)
-	spawn_items()
+
+#	spawn_items()
 #	spawn_dangers()
 
 #
@@ -33,24 +29,24 @@ func _on_level_spawn(destination_tag: String):
 	GameState.trigger_player_spawn(door.spawn.global_position, door.spawn_direction)
 
 #
-func spawn_items():
-	var item_cells = $Items.get_used_cells()
-	for cell in item_cells:
-		var data = $Items.get_cell_tile_data(cell)
-		var type = data.get_custom_data("type")
-		if type == "block":
-			var block = block_scene.instantiate()
-			add_child(block)
-			block.position = $Items.map_to_local(cell)
-			var contents = data.get_custom_data("contents")
-			if contents == "":
-				contents = "floppy"
-			block.item_scene = item_scenes.get(contents)
-		elif type == "floppy":
-			var floppy = floppy_scene.instantiate()
-			add_child(floppy)
-			floppy.position = $Items.map_to_local(cell)
-			floppy.picked_up.connect(_on_item_picked_up)
+#func spawn_items():
+#	var item_cells = $Items.get_used_cells()
+#	for cell in item_cells:
+#		var data = $Items.get_cell_tile_data(cell)
+#		var type = data.get_custom_data("type")
+#		if type == "life":
+#			var block = block_scene.instantiate()
+#			add_child(block)
+#			block.position = $Items.map_to_local(cell)
+#			var contents = data.get_custom_data("contents")
+#			if contents == "":
+#				contents = "floppy"
+#			block.item_scene = item_scenes.get(contents)
+#		if type == "floppy":
+#			var floppy = floppy_scene.instantiate()
+#			add_child(floppy)
+#			floppy.position = $Items.map_to_local(cell)
+#			floppy.picked_up.connect(_on_item_picked_up)
 
 # spawn hazards
 #func spawn_dangers():
@@ -69,10 +65,10 @@ func spawn_items():
 
 
 # item pickups
-func _on_item_picked_up(type):
+func _on_item_picked_up(type, value):
 	match type:
 		"floppy":
-			pass
+			GameState.chips += value
 		"cookie":
 			pass
 		"life":

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dvl2xtvp1rj0b" path="res://ui/hud.tscn" id="4_ep22m"]
 [ext_resource type="AudioStream" uid="uid://cxh13ybsqc6os" path="res://assets/audio/850263__loudkevin__ocean-185bpmloop.mp3" id="4_jd1fy"]
 [ext_resource type="PackedScene" uid="uid://dwdsxnshxp2iv" path="res://player/player.tscn" id="4_ts4ud"]
+[ext_resource type="PackedScene" uid="uid://cvwxrtnn2uam1" path="res://menu/pause_menu.tscn" id="6_jd1fy"]
 [ext_resource type="Script" uid="uid://bkn7v0870msao" path="res://levels/game_camera.gd" id="6_ts4ud"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5x0yr"]
@@ -119,9 +120,6 @@ tile_set = SubResource("TileSet_hsoud")
 [node name="Layer2" type="TileMapLayer" parent="." unique_id=1512482852 groups=["tilemap"]]
 tile_set = SubResource("TileSet_hsoud")
 
-[node name="Items" type="TileMapLayer" parent="." unique_id=1292060143 groups=["tilemap"]]
-tile_set = SubResource("TileSet_hsoud")
-
 [node name="Danger" type="TileMap" parent="." unique_id=1675118252 groups=["danger"]]
 format = 2
 
@@ -130,6 +128,9 @@ format = 2
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=98094152]
 
 [node name="HUD" parent="CanvasLayer" unique_id=199412858 instance=ExtResource("4_ep22m")]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=562155375 instance=ExtResource("6_jd1fy")]
+visible = false
 
 [node name="GameMusic" type="AudioStreamPlayer" parent="." unique_id=672824104]
 stream = ExtResource("4_jd1fy")
@@ -155,6 +156,8 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=846042737]
 
 [node name="Doors" type="Node" parent="." unique_id=100887244]
+
+[node name="Items" type="Node" parent="." unique_id=1352257415]
 
 [connection signal="body_entered" from="Ladders" to="." method="_on_ladders_body_entered"]
 [connection signal="body_exited" from="Ladders" to="." method="_on_ladders_body_exited"]

@@ -23,8 +23,8 @@ var current_state = State.IDLE
 @export var attack_range := 300.0
 @export var attack_cooldown := 2.0
 
-@export var jump_speed := -300.0
-@export var jump_horizontal_speed := 150.0
+@export var jump_speed := -500.0
+@export var jump_horizontal_speed := 300.0
 
 @export var max_minions := 3
 
@@ -234,14 +234,10 @@ func _shoot() -> void:
 func _start_jump() -> void:
 
 	current_state = State.JUMPING
-
-	facing = jump_direction
 	_update_facing()
-
+	facing = jump_direction
 	sprite.play("jump")
-
 	jump_started = true
-
 	velocity.y = jump_speed
 	velocity.x = jump_direction * jump_horizontal_speed
 
@@ -265,34 +261,29 @@ func _finish_jump() -> void:
 # ==================================================
 
 func _start_print() -> void:
-
 	current_state = State.PRINTING
-
 	_face_player()
-
 	sprite.play("print")
+	await get_tree().create_timer(1).timeout
+	_spawn_minion()
 
 
 func _spawn_minion() -> void:
-
 	if minion_scene == null:
 		return
-
-	# Check how many minions are alive
+	
 	var minions = get_tree().get_nodes_in_group("printer_minion")
-
 	if minions.size() >= max_minions:
 		return
-
+	
 	# Create minion
 	var minion = minion_scene.instantiate()
-
 	get_parent().add_child(minion)
-
 	minion.global_position = print_spawn_point.global_position
-
 	minion.add_to_group("printer_minion")
-
+	minion.velocity.y = -250.0
+	minion.velocity.x = facing * 250.0
+	
 
 # ==================================================
 # ANIMATION FINISHED
@@ -309,7 +300,6 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 			_shoot()
 
 		State.PRINTING:
-			_spawn_minion()
 			_finish_attack()
 
 		State.JUMPING:

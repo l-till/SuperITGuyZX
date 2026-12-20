@@ -17,10 +17,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rbyyf"]
 radius = 7.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_276te"]
-radius = 7.0
-
-[node name="Life" type="CharacterBody2D" unique_id=1643589516]
+[node name="Life" type="Area2D" unique_id=2029005733]
 collision_layer = 8
 script = ExtResource("1_oeild")
 
@@ -29,12 +26,3 @@ sprite_frames = SubResource("SpriteFrames_xohwh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=195294108]
 shape = SubResource("CircleShape2D_rbyyf")
-
-[node name="PickupArea" type="Area2D" parent="." unique_id=101744801]
-collision_layer = 0
-collision_mask = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=2042240297]
-shape = SubResource("CircleShape2D_276te")
-
-[connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
