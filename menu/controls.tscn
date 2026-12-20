@@ -6,7 +6,9 @@
 [sub_resource type="Theme" id="Theme_title"]
 default_font_size = 12
 
-[sub_resource type="LabelSettings" id="LabelSettings_g1dw6"]
+[sub_resource type="LabelSettings" id="LabelSettings_65f5o"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xohwh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
 bg_color = Color(0.29803923, 0.019607844, 0.03529412, 1)
@@ -80,18 +82,38 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 9
 
-[node name="GameTitle" type="Label" parent="CenterContainer/Menu" unique_id=663710719]
-custom_minimum_size = Vector2(230, 46)
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/Menu" unique_id=1955669849]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.862745, 0.580392, 1)
-theme_override_font_sizes/font_size = 23
-text = "Left & Right: fast rotation
-A & D: fine rotation
-Shift: switch cameras
-Space: Strike"
-label_settings = SubResource("LabelSettings_g1dw6")
+
+[node name="Message" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=200034239]
+layout_mode = 2
+text = "KEYBOARD:
+Arrow Keys or WASD to Move
+Space to Jump
+X or J to Attack"
+label_settings = SubResource("LabelSettings_65f5o")
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Spacer" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=1938595931]
+layout_mode = 2
+text = "         "
+label_settings = SubResource("LabelSettings_65f5o")
+horizontal_alignment = 1
+
+[node name="Message2" type="Label" parent="CenterContainer/Menu/HBoxContainer" unique_id=193097972]
+layout_mode = 2
+text = "CONTROLLER:
+Left Stick or D-Pad to Move
+X /A to Jump
+[]/X to Attack"
+label_settings = SubResource("LabelSettings_xohwh")
+horizontal_alignment = 1
+
+[node name="Spacer" type="Label" parent="CenterContainer/Menu" unique_id=1955335106]
+layout_mode = 2
+text = "         "
+label_settings = SubResource("LabelSettings_65f5o")
+horizontal_alignment = 1
 
 [node name="ReturnButton" type="Button" parent="CenterContainer/Menu" unique_id=1218825228]
 custom_minimum_size = Vector2(150, 30)

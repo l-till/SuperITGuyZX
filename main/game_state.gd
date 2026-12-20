@@ -14,6 +14,7 @@ const START_HEALTH = 25
 const title_screen = "res://menu/title.tscn"
 const game_over_screen = "res://menu/game_over.tscn"
 const win_screen = "res://menu/win.tscn"
+const it_closet = preload("res://levels/it_closet.tscn")
 const scene_1a = preload("res://levels/1a.tscn")
 const scene_1b = preload("res://levels/1b.tscn")
 const scene_1c = preload("res://levels/1c.tscn")
@@ -102,6 +103,8 @@ func go_to_level(level_tag, destination_tag):
 	var scene_to_load
 	
 	match level_tag:
+		"it":
+			scene_to_load = it_closet
 		"1a":
 			scene_to_load = scene_1a
 		"1b":

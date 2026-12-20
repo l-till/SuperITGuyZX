@@ -106,6 +106,9 @@ label_settings = SubResource("LabelSettings_g1dw6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Spacer" type="Label" parent="CenterContainer/Menu" unique_id=317168079]
+layout_mode = 2
+
 [node name="MenuButton" type="Button" parent="CenterContainer/Menu" unique_id=1218825228]
 custom_minimum_size = Vector2(150, 30)
 layout_mode = 2
