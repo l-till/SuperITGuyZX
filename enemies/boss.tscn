@@ -224,8 +224,8 @@ animations = [{
 radius = 12.0
 height = 34.0
 
-[node name="Boss" type="CharacterBody2D" unique_id=58338550]
-collision_layer = 4
+[node name="Boss" type="CharacterBody2D" unique_id=58338550 groups=["enemies"]]
+collision_layer = 32
 collision_mask = 3
 script = ExtResource("1_7hfrd")
 buster_scene = ExtResource("2_nbsx1")
@@ -244,7 +244,7 @@ shape = SubResource("CapsuleShape2D_fy6qe")
 position = Vector2(23, 4)
 
 [node name="PrintSpawnPoint" type="Marker2D" parent="." unique_id=1118171727]
-position = Vector2(0, -24)
+position = Vector2(-16, -24)
 
 [node name="LeftLimit" type="Marker2D" parent="." unique_id=993268047]
 

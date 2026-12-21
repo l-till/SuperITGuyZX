@@ -29,9 +29,10 @@ func _physics_process(delta: float) -> void:
 func _on_hit(target: Node) -> void:
 	if target == self:
 		return
-	if target.has_method("take_damage"):
-		if charged:
-			target.take_damage(charged_damage)
-		else:
-			target.take_damage(normal_damage)
+	if target.is_in_group("enemies"):
+		if target.has_method("take_damage"):
+			if charged:
+				target.take_damage(charged_damage)
+			else:
+				target.take_damage(normal_damage)
 	queue_free()
